@@ -4,11 +4,19 @@ Newest first. Serene shows the same words when a theme has an update.
 
 ## Furina
 
+### 1.1
+
+Smaller effects: the fan on tabs, the coat-tail on pages, the bow, the curtain and the taps.
+
 ### 1.0
 
 The first version. Needs Serene 1.1.3-beta.5.
 
 ## Hu Tao
+
+### 1.2
+
+Smaller effects: the branch on a page, the blossom on play and like, the lantern and the ghost.
 
 ### 1.1
 

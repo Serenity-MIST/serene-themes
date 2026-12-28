@@ -14,8 +14,16 @@ const SIT = { flyFire: 'sitFire', flyGold: 'sitGold', flyRed: 'sitRed', flyPearl
 const PETAL = dark ? ['petR', 'petR', 'petB'] : ['petR', 'petR', 'petW'];
 // Every effect has its own pace, so that the big part is over in about 0.7 s.
 let pace = 1;
-const on = (name, k, what) => serene.on(name, (e) => { pace = k; what(e); });
-const animate = (seconds, draw) => { const k = pace; return serene.animate(seconds / k, (pen, t, age, dt) => draw(pen, t, age * k, dt * k)); };
+// And its own size, about the middle of what was pressed.
+let whole = null;
+const on = (name, k, what, size = 1) => serene.on(name, (e) => { const b = name === 'song' ? e : e.box || e; pace = k; whole = size === 1 ? null : { x: b.x, y: b.y, scale: size }; what(e); });
+const animate = (seconds, draw) => {
+  const k = pace, g = whole, back = g && { x: -g.x, y: -g.y };
+  return serene.animate(seconds / k, (pen, t, age, dt) => {
+    const go = () => draw(pen, t, age * k, dt * k);
+    if (g) pen.group(g, () => pen.group(back, go)); else go();
+  });
+};
 // Soft light is a picture too; never wider than 200.
 const light = (pen, x, y, w, o) => { if (o > 0.01) pen.sprite('halo', x, y, Math.min(200, w), { opacity: Math.min(1, o) }); };
 const box = (e, w = 40) => e.box || { x: e.x, y: e.y, width: w, height: w };
@@ -162,7 +170,7 @@ on('play', 1.25, (e) => {
   const f = [];
   for (const k of phone ? [1] : [1, -1]) f.push(butterfly([x + k * r * 0.9, y + r * 0.4, x + k * r * 3.4, y + r * 0.2, x + k * r * 2.6, y - r * 3.2, x - k * r * 1.2, y - r * 4.4], { wait: 0.22 + (k < 0 ? 0.08 : 0), life: 0.82, size: r * 1.35 }));
   flock(1.15, f);
-});
+}, 0.75);
 
 // ---- pause: the blossom folds back in, and a butterfly comes down to rest on the button
 on('pause', 1.15, (e) => {
@@ -174,7 +182,7 @@ on('pause', 1.15, (e) => {
   petals(p, (px, py) => { const dx = x - px, dy = y - py, d = Math.hypot(dx, dy) || 1; return [dx / d * r * 7 - dy / d * r * 6, dy / d * r * 7 + dx / d * r * 6]; }, { life: 0.44, window: 0.1 });
   const ty = y - r * 1.02;
   flock(1.5, [butterfly([x + r * 4.6, y - r * 3.4, x + r * 3, y - r * 5, x - r * 1.8, y - r * 4.2, x, ty], { life: 0.6, sit: 0.85, size: r * 1.75, kind: dark ? 'flyGold' : 'flyPearl' })]); // light wings show up on the red button
-});
+}, 0.75);
 
 // ---- like: a blossom opens over the heart, butterflies rise from it, and it goes down into the heart
 on('like', 1.3, (e) => {
@@ -199,7 +207,7 @@ on('like', 1.3, (e) => {
   sparks(s, { life: 0.72, window: 0.42 });
   for (let i = 0, n = some(7); i < n; i++) { const a = rnd(0, TAU); p.push({ x: x + Math.cos(a) * w * 0.4, y: y + Math.sin(a) * w * 0.4, w: rnd(11, 18), wait: 0.34 + rnd(0, 0.2), vx: Math.cos(a) * 130, vy: Math.sin(a) * 130 - 40 }); }
   petals(p, (px, py, age) => [Math.sin(age * 5) * 40, 70], { life: 0.85, window: 0.5 });
-});
+}, 0.75);
 
 // ---- unlike: the blossom closes and its petals rock down like leaves
 on('unlike', 1.25, (e) => {
@@ -216,7 +224,7 @@ on('unlike', 1.25, (e) => {
     }
   });
   sparks([{ x, y, a: -1.2, v: 40 }, { x, y, a: -2, v: 55 }, { x, y, a: -1.6, v: 30 }], { life: 0.55 });
-});
+}, 0.8);
 
 // ---- shuffle: the little ghost pops up and deals her charms round itself
 on('shuffle', 1.12, (e) => {
@@ -248,7 +256,7 @@ on('shuffle', 1.12, (e) => {
   sparks(s, { life: 0.6 });
   for (let i = 0, m = some(7); i < m; i++) { const a = rnd(0, TAU); q.push({ x: x + Math.cos(a) * 60, y: y + Math.sin(a) * 26, w: rnd(9, 14), wait: 0.06 + rnd(0, 0.2) }); }
   petals(q, whirl(x, y, 74, 1, 330, 0.5, 60, -60), { life: 0.72 });
-});
+}, 0.8);
 
 // ---- a song: a sky lantern lights on its row and floats up, a butterfly round it, petals along the row
 on('song', 1.2, (e) => {
@@ -265,11 +273,13 @@ on('song', 1.2, (e) => {
   const s = [];
   for (let i = 0, n = some(8); i < n; i++) s.push({ x: x + rnd(-14, 14), y: y - rnd(0, 20), wait: 0.1 + rnd(0, 0.35), v: rnd(20, 70) });
   sparks(s, { life: 0.6, window: 0.4 });
-});
+}, 0.8);
 
 // ---- a page: a plum branch grows across it and comes into flower, then the wind shakes it bare
 on('page', 1.5, (e) => {
-  const b = box(e, 150), w = clamp(b.width * 1.12, 170, 270), x = clamp(b.x, w * 0.42, Math.max(w * 0.42, screen.width - w * 0.42)), y = b.y - (phone ? 16 : 2);
+  const b = box(e, 150), w = clamp(b.width * 1.12, 170, 270), wide = b.width > 200;
+  // On a long row it grows on the empty right side, clear of the words.
+  const x = clamp(b.x + (wide ? b.width * 0.4 : 0), w * 0.42, Math.max(w * 0.42, screen.width - w * 0.42)), y = b.y - (phone && !wide ? 16 : 2);
   animate(0.72, (pen, t, age) => {
     const i = Math.min(14, Math.floor(age / 0.024)), go = part(age, 0.5, 0.72);
     pen.sprite('branch', x + 10 * go, y, w, { frame: i, opacity: 1 - go, turn: Math.sin(age * 16) * 1.6 * part(age, 0.36, 0.5) });
@@ -281,7 +291,7 @@ on('page', 1.5, (e) => {
   for (let i = 0, n = some(8); i < n; i++) { const q = pick(at); s.push({ x: x + q[0] * w, y: y + q[1] * w, wait: 0.2 + rnd(0, 0.35), v: rnd(20, 60) }); }
   sparks(s, { life: 0.55, window: 0.55 });
   flock(1.45, [butterfly([x + w * 0.2, y - w * 0.04, x + w * 0.42, y - 46, x + w * 0.62, y + 16, x + w * 0.62 + 120, y - 66], { wait: 0.42, life: 0.9, size: 30 }), butterfly([x - w * 0.27, y - w * 0.1, x - w * 0.2, y - 66, x + w * 0.2, y - 70, x + w * 0.62, y - 118], { wait: 0.48, life: 0.92, size: 26 })]);
-});
+}, 0.62);
 
 // ---- dragging: a small flame runs along the bar with sparks curling off it; pearl silk and snow on the light side
 let trail = null;

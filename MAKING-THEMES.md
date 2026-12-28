@@ -188,6 +188,7 @@ Many people have an old phone or PC.
 - Keep small effects under 0.7 seconds. People press buttons a lot.
 - Ready-made pictures are quicker than `glow`, `blend` and large `path`s.
 - Make pictures no bigger than they are shown. Twice the size is plenty.
+- Keep effects small enough to read the words round them. People can also make each one smaller or larger in Serene, or turn it off; the app does that for you, also for your own code.
 - Do not cover words for long.
 
 Serene writes how smooth each effect was in its log (Settings, About), and why code was stopped.
