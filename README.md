@@ -8,13 +8,13 @@ Themes for [Serene Music](https://github.com/Serenity-MIST/Serene-Music), on Win
 2. Paste `github.com/Serenity-MIST/serene-themes` and press **Show me**.
 3. Press **Add** on the one you like.
 
-You can turn off any part of a theme there, or go back to Serene's own look. "Look for an update" shows what is new before you update. Hu Tao needs Serene 1.1.3-beta.4 or newer, Furina 1.1.3-beta.5.
+You can turn off any part of a theme there, or go back to Serene's own look. "Look for an update" shows what is new before you update. The themes need Serene 1.1.3-beta.5 or newer.
 
 ## Themes
 
 ### Hu Tao
 
-Plum blossom, lantern light and fire butterflies. The light side wears her winter outfit, Cherries Snow-Laden.
+Plum blossom, lantern light and fire butterflies. The light side wears her winter outfit, Cherries Snow-Laden. Fire runs round the cover, and her ghost and hat join in.
 
 ![Hu Tao, dark, on a PC](pictures/hu-tao-dark-pc-home.webp)
 ![Hu Tao, light, on a PC](pictures/hu-tao-light-pc-home.webp)
@@ -23,7 +23,7 @@ Plum blossom, lantern light and fire butterflies. The light side wears her winte
 
 ### Furina
 
-Night on the stage, or morning by clear water. One switch turns one side of her into the other. Needs Serene 1.1.3-beta.5 or newer.
+Night on the stage, or morning by clear water. One switch turns one side of her into the other.
 
 ![Furina, dark, on a PC](pictures/furina-dark-pc-home.webp)
 ![Furina, light, on a PC](pictures/furina-light-pc-home.webp)
