@@ -34,31 +34,7 @@ What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Make your own
 
-A theme is a folder with a `theme.json` beside its pictures (`svg`, `webp`, `png`, `jpg`) and letters (`ttf`, `otf`). It may also bring one file of code for its animations (see below). Copy `hu-tao`, change it, and put it in a public GitHub repository. People add it with the link to your repository or to the folder.
-
-- `format` is 1. `id` is small letters, numbers and dashes. `name`, `author`, `version` and `about` are yours.
-- `changes` is what people see when you update, newest first: `[{"version": "1.1", "text": "Softer petals."}]`. Raise `version` each time.
-- `modes` holds `dark`, `light` or both, each with its colours in `vars`. Keep text easy to read on every background.
-- `themes.json` in the top folder lists the theme folders, if a repository has more than one.
-- At most 4 MB a file, 24 MB and 300 files a theme.
-
-### Animations in code
-
-From Serene 1.1.3-beta.5 a theme can draw its own animations. Put a `.js` file in the theme's folder and name it in `theme.json`: `"code": "moves.js"`.
-
-```js
-serene.on('like', (e) => {
-  serene.animate(0.6, (pen, t) => {
-    pen.circle(e.x, e.y, 60 * serene.ease.out(t), '#ff6a4a', { line: 2, opacity: 1 - t });
-    pen.sprite('petal', e.x, e.y - 40 * t, 24, { turn: t, opacity: 1 - t });
-  });
-});
-```
-
-- `serene.on(name, what)` answers an effect: `tap`, `play`, `pause`, `next`, `prev`, `like`, `unlike`, `tab` and the others named under `effects` in `theme.json`. An effect without code keeps its recipe there.
-- `serene.animate(seconds, draw)` calls `draw(pen, t, seconds)` each frame, with `t` from 0 to 1. The pen has `sprite`, `circle`, `glow`, `rect`, `path`, `text` and `group`.
-- `serene.dark`, `serene.phone`, `serene.screen` and `serene.pointer` say where it runs. `serene.room` is 1, and less on a device that cannot keep up: draw fewer things then.
-- The code runs in a locked box. It can only draw. It has no internet, no files, no clock and nothing about the person's music, and code that is too heavy is stopped.
+**[How to make a theme](MAKING-THEMES.md)** explains it step by step: the colours, the pictures, the effects, the opening, and your own animations in code. The [`starter`](starter) folder is a small theme that works, to copy and change.
 
 ## Credits
 

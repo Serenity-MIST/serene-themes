@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "my-theme",
+  "name": "My theme",
+  "author": "Your name",
+  "version": "1.0",
+  "about": "One line about it.",
+  "changes": [{ "version": "1.0", "text": "The first version." }],
+  "icon": "leaf.svg",
+  "code": "moves.js",
+  "shape": { "rHero": "24px", "rPanel": "22px", "rCard": "18px" },
+  "art": { "mark": "leaf.svg", "thumb": "leaf.svg" },
+  "sprites": { "leaf": "leaf.svg" },
+  "modes": {
+    "dark": {
+      "name": "Night",
+      "vars": { "bg": "#0E1512", "panel": "#13201A", "card": "#1B2C24", "card2": "#264034", "bar": "#16261E", "wash": "#1D3A2D", "ink": "#EEF6F0", "ink2": "#B5CABD", "ink3": "#8AA595", "on": "#7BD8A4", "onink": "#06160D", "gold": "#D9C789", "line": "#2C4639", "dim": "#3B5A4B" }
+    },
+    "light": {
+      "name": "Day",
+      "vars": { "bg": "#EDF4EF", "panel": "#FAFDFB", "card": "#EFF6F1", "card2": "#DDEAE1", "bar": "#FFFFFF", "wash": "#D3E7DA", "ink": "#12241A", "ink2": "#3B5546", "ink3": "#5A7264", "on": "#176B40", "onink": "#FFFFFF", "gold": "#8A6D1F", "line": "#D0E0D6", "dim": "#B9CFC1" }
+    }
+  },
+  "effects": {
+    "tap": [
+      { "type": "burst", "sprite": "leaf", "count": 4, "size": [9, 14], "speed": [50, 110], "gravity": 120, "sway": 30, "life": [0.5, 0.8] },
+      { "type": "ring", "color": "#7BD8A4", "from": 4, "to": 26, "width": 1.5, "life": 0.4 }
+    ],
+    "tab": "tap",
+    "like": [{ "type": "bloom", "sprite": "leaf", "count": 6, "size": 22, "life": 0.9 }],
+    "mode": [{ "type": "flock", "sprite": "leaf", "from": "top", "count": 16, "size": [16, 34], "spin": 90 }]
+  },
+  "launch": {
+    "length": 1.4,
+    "background": "radial-gradient(90% 60% at 50% 44%, #1D3A2D 0, #0E1512 100%)",
+    "items": [
+      { "sprite": "leaf", "width": 110, "keys": [[0, 150, 260, 0.4, -90, 0], [0.6, 150, 260, 1, 0, 1, "back"], [1.4, 150, 260, 1, 0, 1]] },
+      { "text": "Serene", "font": "700 34px", "color": "#EEF6F0", "width": 200, "keys": [[0.5, 150, 372, 1, 0, 0], [0.9, 150, 360, 1, 0, 1, "out"]] }
+    ],
+    "fire": [[0.6, "like", 150, 260]]
+  }
+}
